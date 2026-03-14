@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration Form</title>
+
+<style>
+
+h1{
+text-align:center;
+color:green;
+}
+
+form{
+width:500px;
+background-color:lightgray;
+border-radius:10px;
+box-shadow:0px 0px 15px black;
+margin:0 auto;
+padding:10px;
+font-size:16px;
+font-weight:bold;
+}
+
+.text{
+display:block;
+width:95%;
+height:30px;
+padding:3px;
+margin:10px;
+border:none;
+border-radius:4px;
+background-color:white;
+font-size:14px;
+font-family:sans-serif;
+}
+
+.range{
+display:block;
+width:93%;
+padding:5px;
+margin:10px;
+height:4px;
+border-radius:5px;
+appearance:none;
+}
+
+.range::-webkit-slider-thumb{
+appearance:none;
+width:15px;
+height:15px;
+background-color:green;
+border-radius:50%;
+cursor:pointer;
+}
+
+.button{
+width:20%;
+background-color:green;
+color:white;
+border:none;
+padding:8px;
+margin:10px;
+border-radius:4px;
+}
+
+.button:hover{
+background-color:chartreuse;
+color:black;
+cursor:pointer;
+}
+
+</style>
+
+<script>
+
+function showData(event)
+{
+event.preventDefault();
+
+let name=document.getElementById("name").value;
+let contact=document.getElementById("Contact").value;
+let email=document.getElementById("email").value;
+let url=document.getElementById("url").value;
+let skill=document.getElementById("skill").value;
+
+document.getElementById("output").innerHTML=
+"<h2>Submitted Details</h2>"+
+"<p><b>Name:</b> "+name+"</p>"+
+"<p><b>Contact:</b> "+contact+"</p>"+
+"<p><b>Email:</b> "+email+"</p>"+
+"<p><b>Profile URL:</b> "+url+"</p>"+
+"<p><b>Skill Level:</b> "+skill+"</p>";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>REGISTRATION FORM</h1>
+
+<form onsubmit="showData(event)">
+
+<label for="name">Name :</label>
+<input type="text" name="name" id="name" class="text" placeholder="Enter your name" required>
+
+<label for="password">Password :</label>
+<input type="password" name="password" id="password" class="text" placeholder="Enter your password" required>
+
+<label for="Confirmpassword">Confirm Password :</label>
+<input type="password" name="Confirmpassword" id="Confirmpassword" class="text" placeholder="Confirm Password" required>
+
+<label for="Contact">Contact number :</label>
+<input type="tel" name="Contact" id="Contact" class="text" placeholder="Enter a number" pattern="[0-9]{10}" required>
+
+<label for="skill">Skill range :</label>
+<input type="range" name="skill" id="skill" class="range" min="0" max="100">
+
+<label for="email">E-mail Address :</label>
+<input type="email" name="email" id="email" class="text" placeholder="Enter your email"
+pattern="[a-zA-Z0-9._]+@[a-zA-Z0-9._]+\.[a-zA-Z]{2,}$"
+title="please enter in this form yourid@domain.prefix" required>
+
+<label for="url">Profile URL :</label>
+<input type="url" name="url" id="url" class="text" placeholder="Enter a URL" required>
+
+<label for="file">Resume :</label>
+<input type="file" name="file" id="file" class="text" required>
+
+<center>
+<input type="submit" class="button" value="Submit">
+<input type="reset" class="button" value="Reset">
+</center>
+
+</form>
+
+<div id="output" style="width:500px;margin:20px auto;font-family:sans-serif;"></div>
+
+</body>
+</html>
